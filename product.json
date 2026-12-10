@@ -1,0 +1,51 @@
+{
+  "name": "JobAdGen",
+  "shortName": "JobAdGen",
+  "tagline": "Job ads and interview packs from a short brief",
+  "description": "Fill a short brief, generate platform-ready job descriptions and an interview pack with your own key, then edit and export everything locally. No servers, no accounts, no telemetry.",
+  "theme": "#65a30d",
+  "category": "Productivity",
+  "price": "16",
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "doc",
+  "free": { "text": "1 job ad per month", "aiLimit": "up to 20 AI generations per month" },
+  "pro": { "text": "Everything in Free, no monthly limits", "price": "$16 once" },
+  "features": [
+    "One short brief: role, salary band, responsibilities, requirements, highlights",
+    "Platform-ready job descriptions from your own key (LinkedIn, Indeed, company page)",
+    "Interview pack: questions, scoring criteria and a process timeline",
+    "Edit every variant locally before you post",
+    "Export a Markdown package plus ICS interview reminders",
+    "Local history of your job ads (IndexedDB)"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "Local by default (IndexedDB)" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
+    { "label": "Export", "value": "Markdown package + ICS reminders" },
+    { "label": "Price", "value": "$16 one-time (Pro); Free tier with soft monthly limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "JobAdGen vs recruiting suites and generic AI",
+    "headers": ["JobAdGen", "Recruiting suite"],
+    "rows": [
+      ["$16 once", "$100+/month per seat (typical)"],
+      ["You post where you like, docs stay local", "Hosted jobs + ATS"]
+    ]
+  },
+  "faq": [
+    { "q": "Does it host or post my job for me?", "a": "No. v1 produces platform-ready descriptions and an interview pack. You paste them into LinkedIn, Indeed or your own careers page yourself; it does not integrate with any ATS." },
+    { "q": "Where is my job ad stored?", "a": "On your device in IndexedDB. Nothing is uploaded to us; AI sends only the current brief from your browser to your provider." },
+    { "q": "Does it use AI?", "a": "Optionally — the package generator uses your own Gemini key. Requests go directly from your browser to Google; we are not in the middle." },
+    { "q": "What does Pro cost?", "a": "$16 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + employer-side job docs + an interview pack, without a per-seat recruiting subscription or a hosted jobs board.",
+  "keywords": ["job ad", "job description", "job posting", "interview", "recruiting", "hr", "employer", "hiring", "local", "privacy"],
+  "jsonldType": "SoftwareApplication",
+  "social": "JobAdGen: job ads and interview packs from a short brief, $16 once, local-first.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": [
+    { "name": "InterviewLoop (candidate interview prep)", "url": "", "note": "link added at release" }
+  ]
+}
