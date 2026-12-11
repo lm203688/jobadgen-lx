@@ -1,6 +1,15 @@
 {
   "name": "JobAdGen",
-  "modules": ["db", "stats", "csv-export", "gemini-extract", "settings", "limit", "jobadgen"],
+  "modules": [
+    "pro",
+    "db",
+    "stats",
+    "csv-export",
+    "gemini-extract",
+    "settings",
+    "limit",
+    "jobadgen"
+  ],
   "primaryTab": "jobadgen",
   "modulesCfg": {
     "db": {
@@ -12,8 +21,14 @@
           "keyPath": "id",
           "autoIncrement": true,
           "indexes": [
-            { "name": "name", "keyPath": "name" },
-            { "name": "updatedAt", "keyPath": "updatedAt" }
+            {
+              "name": "name",
+              "keyPath": "name"
+            },
+            {
+              "name": "updatedAt",
+              "keyPath": "updatedAt"
+            }
           ]
         }
       ]
@@ -21,13 +36,40 @@
     "stats": {
       "source": "ads",
       "metrics": [
-        { "key": "count", "label": "Job ads", "op": "count" },
-        { "key": "variants", "label": "Variants", "op": "sum", "field": "variantCount" }
+        {
+          "key": "count",
+          "label": "Job ads",
+          "op": "count"
+        },
+        {
+          "key": "variants",
+          "label": "Variants",
+          "op": "sum",
+          "field": "variantCount"
+        }
       ],
-      "table": { "title": "By company", "columns": ["Company", "Job ads", "Variants"], "rows": "cat", "groupBy": "company", "sumField": "variantCount" }
+      "table": {
+        "title": "By company",
+        "columns": [
+          "Company",
+          "Job ads",
+          "Variants"
+        ],
+        "rows": "cat",
+        "groupBy": "company",
+        "sumField": "variantCount"
+      }
     },
     "csv-export": {
-      "columns": ["name", "company", "location", "salary", "variantCount", "interviewCount", "updatedAt"],
+      "columns": [
+        "name",
+        "company",
+        "location",
+        "salary",
+        "variantCount",
+        "interviewCount",
+        "updatedAt"
+      ],
       "source": "ads",
       "fileName": "jobadgen-ads.csv",
       "jsonFileName": "jobadgen-ads.json"
@@ -35,30 +77,76 @@
     "settings": {
       "storageKey": "jobadgen_ai_key",
       "providers": [
-        { "id": "gemini", "label": "Gemini", "supported": true },
-        { "id": "openai", "label": "OpenAI", "supported": false },
-        { "id": "anthropic", "label": "Anthropic", "supported": false }
+        {
+          "id": "gemini",
+          "label": "Gemini",
+          "supported": true
+        },
+        {
+          "id": "openai",
+          "label": "OpenAI",
+          "supported": false
+        },
+        {
+          "id": "anthropic",
+          "label": "Anthropic",
+          "supported": false
+        }
       ]
     },
-    "limit": { "prefix": "jobadgen_ai_", "max": 20 }
+    "limit": {
+      "prefix": "jobadgen_ai_",
+      "max": 20
+    }
   },
   "ai": {
     "prompt": "You are an HR copywriter for small businesses. Given a role brief, produce platform-ready job descriptions and an interview pack. Respond with JSON only: {\"variants\":[{\"platform\":\"LinkedIn\",\"title\":\"...\",\"body\":\"...\"}],\"interview\":[{\"question\":\"...\",\"criteria\":\"...\",\"rating\":\"Core\"}],\"timeline\":[{\"stage\":\"Screening call\",\"timing\":\"Week 1\"}]}. JSON only.",
-    "required": ["variants"],
+    "required": [
+      "variants"
+    ],
     "mock": {
       "variants": [
-        { "platform": "LinkedIn", "title": "Marketing Lead", "body": "We are hiring a Marketing Lead to own our growth channel. You will plan campaigns, brief freelancers and report on ROI to the founders." },
-        { "platform": "Indeed", "title": "Marketing Lead", "body": "Marketing Lead \u2014 full-time, remote. Campaign planning, funnel analysis, and team coordination." },
-        { "platform": "Company page", "title": "Marketing Lead", "body": "Join us as our first Marketing Lead and shape how the world hears about us." }
+        {
+          "platform": "LinkedIn",
+          "title": "Marketing Lead",
+          "body": "We are hiring a Marketing Lead to own our growth channel. You will plan campaigns, brief freelancers and report on ROI to the founders."
+        },
+        {
+          "platform": "Indeed",
+          "title": "Marketing Lead",
+          "body": "Marketing Lead — full-time, remote. Campaign planning, funnel analysis, and team coordination."
+        },
+        {
+          "platform": "Company page",
+          "title": "Marketing Lead",
+          "body": "Join us as our first Marketing Lead and shape how the world hears about us."
+        }
       ],
       "interview": [
-        { "question": "Walk us through a campaign you planned end-to-end.", "criteria": "Shows ownership and measurable outcomes.", "rating": "Core" },
-        { "question": "How do you decide channel mix on a small budget?", "criteria": "Prioritisation and honesty about trade-offs.", "rating": "Core" }
+        {
+          "question": "Walk us through a campaign you planned end-to-end.",
+          "criteria": "Shows ownership and measurable outcomes.",
+          "rating": "Core"
+        },
+        {
+          "question": "How do you decide channel mix on a small budget?",
+          "criteria": "Prioritisation and honesty about trade-offs.",
+          "rating": "Core"
+        }
       ],
       "timeline": [
-        { "stage": "Screening call", "timing": "Week 1" },
-        { "stage": "Case task", "timing": "Week 1" },
-        { "stage": "Final round", "timing": "Week 2" }
+        {
+          "stage": "Screening call",
+          "timing": "Week 1"
+        },
+        {
+          "stage": "Case task",
+          "timing": "Week 1"
+        },
+        {
+          "stage": "Final round",
+          "timing": "Week 2"
+        }
       ]
     }
   },
@@ -66,5 +154,8 @@
     "name": "JobAdGen",
     "body": "<p>JobAdGen is a local-first job ad and interview pack builder for small employers and HR. Fill a short brief, generate platform-ready descriptions with your own key, edit them locally, and export a package with an interview pack and ICS reminders. No servers, no accounts, no telemetry.</p><h3>AI</h3><p>The package generator uses a bring-your-own-key model: requests go directly from your browser to Gemini. We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>Free plan allows 1 job ad per month and 20 AI generations per month (soft limit). Pro removes the limits.</p><h3>Scope</h3><p>v1 produces documents. It does not host jobs or integrate with any ATS.</p>"
   },
-  "vendorFsrs": false
+  "vendorFsrs": false,
+  "buyoutLink": "https://snapmark-t3-checkout.pages.dev/?priceId=pri_01m9h8nymjg657b3xmntws9jnj",
+  "proKey": "jobadgen",
+  "proPrice": "$16"
 }
