@@ -62,7 +62,7 @@ export function makeJobAdGen(config, ctx) {
     const name = String(rec.name || '').trim();
     if (!name) return { ok: false, error: 'Enter a job title.' };
     if (Number(adLimit.remaining()) <= 0) {
-      return { ok: false, error: 'Ad limit reached for this month (up to ' + adLimit.max + '). Pro removes the limit \u2014 coming soon.' };
+      return { ok: false, error: 'Ad limit reached for this month (up to ' + adLimit.max + '). Pro removes the limit.' };
     }
     const variants = normalizeVariants(data);
     const interview = normalizeInterview(data);
@@ -103,7 +103,7 @@ export function makeJobAdGen(config, ctx) {
   async function generateAd(input, opts) {
     opts = opts || {};
     if (!ctx.pro.isPro() && !aiLimit.canUse()) {
-      return { ok: false, error: 'AI limit reached for this month (up to ' + aiLimit.max + ' generations). Pro removes the limit \u2014 coming soon.' };
+      return { ok: false, error: 'AI limit reached for this month (up to ' + aiLimit.max + ' generations). Pro removes the limit.' };
     }
     if (opts.mock) {
       aiLimit.recordUsage();
@@ -276,7 +276,7 @@ export function makeJobAdGen(config, ctx) {
       '<div class="panel narrow">' +
         '<h2>Job ads</h2>' +
         '<div class="row between"><p class="muted small" data-x="limits"></p>' +
-        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($16) \u2014 coming soon</button></div>' +
+        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($16)</button></div>' +
       '</div>' +
       '<div class="panel narrow add-form">' +
         '<h3>New job ad</h3>' +
